@@ -331,6 +331,31 @@ button{font-family:inherit}
 .snd-tg{display:flex;align-items:center;gap:8px;font:500 17px var(--hand);cursor:pointer}
 .snd-tg input{width:20px;height:20px;accent-color:var(--ink);margin:0}
 .credit{margin:0;font:400 14px/1.5 var(--hand);color:var(--ink-soft)}
+/* intro: taped-in riso print + copy */
+.intro-in{max-width:1120px;display:grid;grid-template-columns:minmax(0,1fr);gap:32px;align-items:center}
+.intro-art{position:relative;margin:8px auto 0;width:min(100%,54vh,560px);rotate:-1.5deg}
+.intro-art img{display:block;width:100%;height:auto;aspect-ratio:1}
+.intro-art::before,.intro-art::after{content:"";position:absolute;z-index:1;top:-13px;width:92px;height:28px;background:var(--yellow);opacity:.8;mix-blend-mode:multiply;clip-path:polygon(0 8%,6% 0,13% 10%,21% 2%,30% 7%,100% 0,95% 18%,100% 34%,94% 52%,99% 70%,95% 86%,100% 100%,62% 94%,8% 100%,3% 82%,0 63%,5% 44%,1% 26%)}
+.intro-art::before{left:12%;rotate:-7deg}
+.intro-art::after{right:10%;rotate:5deg;width:78px}
+.intro-art figcaption{display:flex;align-items:flex-end;gap:4px;margin:6px 0 0 14%;font:600 18px/1 var(--hand);color:var(--ink);rotate:-3deg}
+.intro-art figcaption svg{color:var(--pink);flex:none;margin-bottom:6px}
+.intro-copy{display:flex;flex-direction:column;gap:24px;min-width:0}
+@media (min-width:900px){
+  .intro-in{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:64px}
+  .intro-art{width:min(100%,560px,calc(100vh - 170px));margin-top:0}
+}
+@media (prefers-reduced-motion:no-preference){
+  .intro-art{animation:printIn .8s cubic-bezier(.2,.8,.25,1) both}
+  .intro-copy>*{animation:copyIn .5s ease-out both}
+  .intro-copy>:nth-child(2){animation-delay:.08s}
+  .intro-copy>:nth-child(3){animation-delay:.16s}
+  .intro-copy>:nth-child(4){animation-delay:.24s}
+  .intro-copy>:nth-child(5){animation-delay:.32s}
+  .intro-copy>:nth-child(6){animation-delay:.4s}
+}
+@keyframes printIn{from{opacity:0;translate:0 24px;rotate:-6deg}}
+@keyframes copyIn{from{opacity:0;translate:0 10px}}
 .sheet h2{margin:16px 0 0;font:800 30px/1.1 var(--hand);text-decoration:underline wavy var(--pink) 3px;text-underline-offset:9px;text-decoration-skip-ink:none}
 .tl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
 .tl li{display:grid;grid-template-columns:88px 1fr;gap:12px;font:400 17px/1.4 var(--hand)}
@@ -452,20 +477,26 @@ button{font-family:inherit}
 </div>
 
 <section class="sheet" id="intro">
-  <div class="sheet-in">
-    <p class="kick">A game about a feed with no bottom</p>
-    <h1 class="riso">Just one more.</h1>
-    <p class="lede">It’s 6:12 PM. You open forever to check one thing. Your goal: like as many posts as you can before your battery dies.</p>
-    <ul class="rules">
-      <li><b>Swipe up</b> to scroll. <b>Double-tap</b> a post to like it.</li>
-      <li>Pop-ups will cover your screen. Close them with the <b>✕</b>.</li>
-      <li>Don’t tap the pop-ups themselves. They pull you in and drain your battery.</li>
-    </ul>
-    <div class="go-row">
-      <button class="go" id="startBtn" type="button">Open forever</button>
-      <label class="snd-tg"><input type="checkbox" id="soundOn" checked> Sound on</label>
+  <div class="sheet-in intro-in">
+    <figure class="intro-art">
+      <img src="img/intro.webp" width="900" height="900" fetchpriority="high" alt="A drawing of a student in bed at night, eyes wide and lit by their phone, while pop-up windows pile on top of them like a blanket.">
+      <figcaption><svg viewBox="0 0 34 40" width="26" height="30" aria-hidden="true"><path d="M7 37c1.5-9 5-18.5 13-31.5M20.5 5.5c-3.5 1.8-7 2.6-10.2 2.4M20.5 5.5c.6 3.8 1.9 7.4 3.8 10.6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>you, at 2:47 AM</figcaption>
+    </figure>
+    <div class="intro-copy">
+      <p class="kick">A game about a feed with no bottom</p>
+      <h1 class="riso">Just one more.</h1>
+      <p class="lede">It’s 6:12 PM. You open forever to check one thing. Your goal: like as many posts as you can before your battery dies.</p>
+      <ul class="rules">
+        <li><b>Swipe up</b> to scroll. <b>Double-tap</b> a post to like it.</li>
+        <li>Pop-ups will cover your screen. Close them with the&nbsp;<b>✕</b>.</li>
+        <li>Don’t tap the pop-ups themselves. They pull you in and drain your battery.</li>
+      </ul>
+      <div class="go-row">
+        <button class="go" id="startBtn" type="button">Open forever</button>
+        <label class="snd-tg"><input type="checkbox" id="soundOn" checked> Sound on</label>
+      </div>
+      <p class="credit">MADD 10200 · Group 13 · Kenneth Yang, Haley Esquibel, Ryan Kang</p>
     </div>
-    <p class="credit">MADD 10200 · Group 13 · Kenneth Yang, Haley Esquibel, Ryan Kang</p>
   </div>
 </section>
 
