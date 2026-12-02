@@ -126,6 +126,7 @@ button{font-family:inherit}
 .hint{position:absolute;left:50%;top:60%;translate:-50% 0;background:rgba(0,0,0,.6);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:12px 18px;border-radius:999px;font-weight:700;font-size:16px;z-index:12;pointer-events:none;white-space:nowrap;animation:pulse 1.4s ease-in-out infinite}
 .burst{position:absolute;width:104px;height:104px;margin:-52px 0 0 -52px;pointer-events:none;z-index:20;animation:burst .75s ease-out forwards}
 .burst svg{width:100%;height:100%;fill:var(--heart);filter:drop-shadow(0 4px 12px rgba(0,0,0,.35))}
+.pophint{position:absolute;left:50%;bottom:calc(var(--sab) + 28px);translate:-50% 0;z-index:78;width:max-content;max-width:calc(100% - 32px);background:#fff;color:#111;font-weight:800;font-size:15px;line-height:1.3;text-align:center;padding:12px 18px;border-radius:22px;pointer-events:none;box-shadow:0 6px 20px rgba(0,0,0,.35);animation:pulse 1.4s ease-in-out infinite}
 .toast{position:absolute;left:50%;bottom:calc(var(--sab) + 140px);translate:-50% 0;background:rgba(255,255,255,.95);color:#111;font-weight:700;font-size:14px;padding:10px 16px;border-radius:999px;z-index:85;white-space:nowrap;animation:toast 3.2s forwards;pointer-events:none}
 
 /* notification banners */
@@ -296,6 +297,8 @@ button{font-family:inherit}
 .lk-date{font-size:19px;font-weight:600;opacity:.85}
 .lk-time{font-size:92px;font-weight:700;letter-spacing:-.03em;line-height:1;margin-top:4px;font-variant-numeric:tabular-nums}
 .lk-note{width:100%;margin-top:40px;animation:bnIn .5s .4s both cubic-bezier(.2,1.2,.4,1)}
+.lk-goal{margin-top:18px;display:flex;align-items:center;gap:10px;max-width:300px;padding:10px 16px;border-radius:18px;background:rgba(255,255,255,.14);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font-size:15px;font-weight:600;line-height:1.3;text-align:left}
+.lk-goal span{font-size:22px}
 .lk-hint{margin-top:16px;font-size:14px;opacity:.65;animation:pulse 1.6s ease-in-out infinite}
 
 /* dead */
@@ -331,31 +334,37 @@ button{font-family:inherit}
 .snd-tg{display:flex;align-items:center;gap:8px;font:500 17px var(--hand);cursor:pointer}
 .snd-tg input{width:20px;height:20px;accent-color:var(--ink);margin:0}
 .credit{margin:0;font:400 14px/1.5 var(--hand);color:var(--ink-soft)}
-/* intro: taped-in riso print + copy */
-.intro-in{max-width:1120px;display:grid;grid-template-columns:minmax(0,1fr);gap:32px;align-items:center}
-.intro-art{position:relative;margin:8px auto 0;width:min(100%,54vh,560px);rotate:-1.5deg}
-.intro-art img{display:block;width:100%;height:auto;aspect-ratio:1}
-.intro-art::before,.intro-art::after{content:"";position:absolute;z-index:1;top:-13px;width:92px;height:28px;background:var(--yellow);opacity:.8;mix-blend-mode:multiply;clip-path:polygon(0 8%,6% 0,13% 10%,21% 2%,30% 7%,100% 0,95% 18%,100% 34%,94% 52%,99% 70%,95% 86%,100% 100%,62% 94%,8% 100%,3% 82%,0 63%,5% 44%,1% 26%)}
-.intro-art::before{left:12%;rotate:-7deg}
-.intro-art::after{right:10%;rotate:5deg;width:78px}
-.intro-art figcaption{display:flex;align-items:flex-end;gap:4px;margin:6px 0 0 14%;font:600 18px/1 var(--hand);color:var(--ink);rotate:-3deg}
-.intro-art figcaption svg{color:var(--pink);flex:none;margin-bottom:6px}
-.intro-copy{display:flex;flex-direction:column;gap:24px;min-width:0}
-@media (min-width:900px){
-  .intro-in{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:64px}
-  .intro-art{width:min(100%,560px,calc(100vh - 170px));margin-top:0}
+/* start screen: looping hand-inked animation, title, Start */
+.start{position:fixed;inset:0;z-index:300;overflow:hidden;background:#090B1C;color:var(--paper)}
+.st-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;pointer-events:none}
+.st-bg::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none}
+.start::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to bottom,rgba(9,11,28,.55),rgba(9,11,28,0) 30%,rgba(9,11,28,0) 58%,rgba(9,11,28,.85))}
+.st-in{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;padding:calc(env(safe-area-inset-top,0px) + 56px) 24px calc(env(safe-area-inset-bottom,0px) + 80px)}
+.st-title{margin:0;font:800 clamp(60px,17vw,128px)/.88 var(--hand);letter-spacing:-.02em;color:var(--paper);text-shadow:.055em .05em 0 var(--pink);rotate:-3deg}
+.st-go{display:flex;flex-direction:column;align-items:center;gap:16px}
+.st-start{appearance:none;border:0;cursor:pointer;font:800 32px/1 var(--hand);color:var(--night);background:var(--yellow);padding:20px 64px 22px;border-radius:24px 16px 26px 14px;box-shadow:6px 6px 0 var(--pink);transition:translate .08s,box-shadow .08s}
+.st-start:active{translate:4px 4px;box-shadow:2px 2px 0 var(--pink)}
+.st-start:focus-visible,.st-snd:focus-visible{outline:3px dashed var(--yellow);outline-offset:5px}
+.st-best{margin:0;min-height:1.3em;font:600 16px/1.3 var(--hand);color:rgba(233,229,219,.8)}
+.st-credit{position:absolute;z-index:1;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);margin:0;padding:0 16px;text-align:center;font:400 12px/1.4 var(--hand);color:rgba(233,229,219,.55)}
+.st-snd{position:absolute;z-index:2;top:calc(env(safe-area-inset-top,0px) + 12px);right:calc(env(safe-area-inset-right,0px) + 12px);width:48px;height:48px;display:grid;place-items:center;border:0;border-radius:50%;background:rgba(9,11,28,.5);color:var(--paper);cursor:pointer}
+.st-snd svg{width:26px;height:26px}
+.st-snd .off,.st-snd[aria-pressed="false"] .on{display:none}
+.st-snd[aria-pressed="false"] .off{display:block}
+@media (min-width:900px) and (min-aspect-ratio:1/1){
+  .st-bg{left:auto;right:max(4vw,(100vw - 1240px)/2);width:auto;aspect-ratio:9/16;-webkit-mask-image:linear-gradient(to right,transparent,#000 24%,#000 76%,transparent);mask-image:linear-gradient(to right,transparent,#000 24%,#000 76%,transparent)}
+  .start::after{background:linear-gradient(to bottom,rgba(9,11,28,.3),rgba(9,11,28,0) 22%,rgba(9,11,28,0) 78%,rgba(9,11,28,.45))}
+  .st-in{align-items:flex-start;justify-content:center;gap:56px;text-align:left;padding-left:max(6vw,(100vw - 1240px)/2);padding-right:calc(56.25vh + max(4vw,(100vw - 1240px)/2) + 24px)}
+  .st-go{align-items:flex-start}
+  .st-credit{text-align:left;padding-left:max(6vw,(100vw - 1240px)/2);bottom:28px}
+  .st-title{font-size:clamp(84px,8.4vw,136px)}
 }
 @media (prefers-reduced-motion:no-preference){
-  .intro-art{animation:printIn .8s cubic-bezier(.2,.8,.25,1) both}
-  .intro-copy>*{animation:copyIn .5s ease-out both}
-  .intro-copy>:nth-child(2){animation-delay:.08s}
-  .intro-copy>:nth-child(3){animation-delay:.16s}
-  .intro-copy>:nth-child(4){animation-delay:.24s}
-  .intro-copy>:nth-child(5){animation-delay:.32s}
-  .intro-copy>:nth-child(6){animation-delay:.4s}
+  .st-title{animation:boil .45s steps(1) infinite}
+  .st-start{animation:stBob 2.4s ease-in-out infinite}
 }
-@keyframes printIn{from{opacity:0;translate:0 24px;rotate:-6deg}}
-@keyframes copyIn{from{opacity:0;translate:0 10px}}
+@keyframes boil{0%{rotate:-3deg;translate:0 0}33%{rotate:-2.7deg;translate:.7px -.5px}66%{rotate:-3.25deg;translate:-.5px .5px}}
+@keyframes stBob{50%{transform:translateY(-6px)}}
 .sheet h2{margin:16px 0 0;font:800 30px/1.1 var(--hand);text-decoration:underline wavy var(--pink) 3px;text-underline-offset:9px;text-decoration-skip-ink:none}
 .tl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
 .tl li{display:grid;grid-template-columns:88px 1fr;gap:12px;font:400 17px/1.4 var(--hand)}
@@ -412,7 +421,7 @@ button{font-family:inherit}
 @keyframes shakeScr{20%{transform:translate(-5px,3px)}40%{transform:translate(5px,-4px)}60%{transform:translate(-4px,-2px)}80%{transform:translate(3px,4px)}}
 @keyframes batBlink{0%{opacity:1}15%{opacity:0}30%{opacity:1}45%{opacity:0}60%{opacity:1}99%{opacity:1}100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){
-  .rw-rays,.big,.blob,.lane,.runner,.ad-art,.rw-gift,.lv-ava,.pl-ic,.hint,.lk-hint,.c-reward .cta,.mini.drift,.screen.infected .feed,.screen.shake,.m-warn .mn-body{animation:none!important}
+  .rw-rays,.big,.blob,.lane,.runner,.ad-art,.rw-gift,.lv-ava,.pl-ic,.hint,.pophint,.lk-hint,.c-reward .cta,.mini.drift,.screen.infected .feed,.screen.shake,.m-warn .mn-body{animation:none!important}
 }
 </style>
 
@@ -444,6 +453,7 @@ button{font-family:inherit}
       <div class="ticker" id="ticker" hidden><div class="tk-in">⚠ 13 VIRUSES DETECTED ⚠ YOUR BATTERY IS DAMAGED ⚠ DO NOT CLOSE THIS APP ⚠ TAP HERE TO CLEAN NOW ⚠ 13 VIRUSES DETECTED ⚠ KEEP SCROLLING ⚠</div></div>
       <div id="banners"></div>
       <div class="toast" id="toast" hidden></div>
+      <div class="pophint" id="popHint" hidden>Close it with the ✕. Don’t tap the ad.</div>
       <div class="pulled" id="pulled" hidden>
         <div class="pl-bar"><b>✕</b><span id="pullHost">Loading…</span></div>
         <div class="pl-body">
@@ -457,6 +467,7 @@ button{font-family:inherit}
       <div class="lock" id="lock">
         <div class="lk-date" id="lkDate">Tuesday, December 1</div>
         <div class="lk-time" id="lkTime">6:12</div>
+        <div class="lk-goal"><span aria-hidden="true">🔋</span>Like as many posts as you can before your battery dies.</div>
         <div class="bn lk-note" id="lkNote" role="button" tabindex="0">
           <div class="bn-ic">f</div>
           <div class="bn-tx"><div class="bn-top"><b>forever</b><span>now</span></div><div class="bn-msg">12 new posts picked just for you 🔥</div></div>
@@ -476,28 +487,17 @@ button{font-family:inherit}
   </div>
 </div>
 
-<section class="sheet" id="intro">
-  <div class="sheet-in intro-in">
-    <figure class="intro-art">
-      <img src="img/intro.webp" width="900" height="900" fetchpriority="high" alt="A drawing of a student in bed at night, eyes wide and lit by their phone, while pop-up windows pile on top of them like a blanket.">
-      <figcaption><svg viewBox="0 0 34 40" width="26" height="30" aria-hidden="true"><path d="M7 37c1.5-9 5-18.5 13-31.5M20.5 5.5c-3.5 1.8-7 2.6-10.2 2.4M20.5 5.5c.6 3.8 1.9 7.4 3.8 10.6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>you, at 2:47 AM</figcaption>
-    </figure>
-    <div class="intro-copy">
-      <p class="kick">A game about a feed with no bottom</p>
-      <h1 class="riso">Just one more.</h1>
-      <p class="lede">It’s 6:12 PM. You open forever to check one thing. Your goal: like as many posts as you can before your battery dies.</p>
-      <ul class="rules">
-        <li><b>Swipe up</b> to scroll. <b>Double-tap</b> a post to like it.</li>
-        <li>Pop-ups will cover your screen. Close them with the&nbsp;<b>✕</b>.</li>
-        <li>Don’t tap the pop-ups themselves. They pull you in and drain your battery.</li>
-      </ul>
-      <div class="go-row">
-        <button class="go" id="startBtn" type="button">Open forever</button>
-        <label class="snd-tg"><input type="checkbox" id="soundOn" checked> Sound on</label>
-      </div>
-      <p class="credit">MADD 10200 · Group 13 · Kenneth Yang, Haley Esquibel, Ryan Kang</p>
+<section class="start" id="intro">
+  <video class="st-bg" id="stVid" autoplay muted loop playsinline disablepictureinpicture preload="auto" poster="img/start.webp" aria-hidden="true"><source src="img/start.mp4" type="video/mp4"></video>
+  <button class="st-snd" id="sndBtn" type="button" aria-pressed="true" aria-label="Sound on"><svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.2 9.3h3.1l4.9-4.1v13.6l-4.9-4.1H4.2z"/><path d="M15.6 9.1c1.3 1.6 1.3 4.3 0 5.9M18.4 6.6c2.6 3 2.6 7.9 0 10.9"/></svg><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.2 9.3h3.1l4.9-4.1v13.6l-4.9-4.1H4.2z"/><path d="M16 9.4l5 5.2M21 9.4l-5 5.2"/></svg></button>
+  <div class="st-in">
+    <h1 class="st-title">Just one<br>more.</h1>
+    <div class="st-go">
+      <button class="st-start" id="startBtn" type="button">Start</button>
+      <p class="st-best" id="stBest"></p>
     </div>
   </div>
+  <p class="st-credit">MADD 10200 · Group 13 · Kenneth Yang, Haley Esquibel, Ryan Kang</p>
 </section>
 
 <section class="sheet" id="results" hidden>
@@ -735,6 +735,7 @@ const sfx = (() => {
 /* ---------------- elements ---------------- */
 const phone = $('#phone'), scr = $('#scr'), feed = $('#feed'), popsEl = $('#pops'), bannersEl = $('#banners'), lifeEl = $('#life');
 const virusEl = $('#virus'), tickerEl = $('#ticker');
+const popHintEl = $('#popHint');
 const hintEl = $('#hint'), toastEl = $('#toast'), pulledEl = $('#pulled'), lockEl = $('#lock'), deadEl = $('#dead');
 const intro = $('#intro'), results = $('#results'), finalEl = $('#final'), world = $('#world');
 let S, io, upTimer = 0, deadReady = false;
@@ -943,6 +944,7 @@ function spawnPop(type) {
   el.addEventListener('click', e => onPopClick(p, e));
   popsEl.appendChild(el);
   S.pops.push(p);
+  if (!S.popHinted) { S.popHinted = true; const out = el.querySelector('[data-r="close"]'); popHintEl.textContent = d.x ? (d.x.type === 'skip' ? 'Wait for Skip. Don’t tap the ad.' : 'Close it with the ✕. Don’t tap the pop-up.') : out ? `Tap “${out.textContent.trim()}”. Anything else pulls you in.` : 'Don’t tap it.'; popHintEl.hidden = false; clearTimeout(popHintEl.t); popHintEl.t = setTimeout(() => { popHintEl.hidden = true; }, 5000); }
   sfx.pop(); buzz(20);
 }
 function addX(p) {
@@ -994,6 +996,7 @@ function onPopClick(p, e) {
 function closePop(p, silent) {
   p.timers.forEach(clearInterval);
   S.pops = S.pops.filter(q => q !== p);
+  popHintEl.hidden = true;
   p.el.classList.add('out');
   setTimeout(() => p.el.remove(), 170);
   if (!silent) {
@@ -1209,7 +1212,7 @@ function reset() {
   if (io) io.disconnect();
   feed.innerHTML = ''; popsEl.innerHTML = ''; bannersEl.innerHTML = ''; lifeEl.innerHTML = ''; virusEl.innerHTML = '';
   infect(false); scr.classList.remove('shake');
-  pulledEl.hidden = true; deadEl.hidden = true; deadEl.classList.remove('show'); hintEl.hidden = true; toastEl.hidden = true;
+  pulledEl.hidden = true; deadEl.hidden = true; deadEl.classList.remove('show'); hintEl.hidden = true; toastEl.hidden = true; popHintEl.hidden = true;
   scr.classList.remove('lightsb');
   $('#likes').textContent = '0';
   $('#best').textContent = S.best ? `best ${S.best}` : '';
@@ -1334,9 +1337,16 @@ function bindInput() {
     else if (['ArrowUp', 'PageUp', 'k'].includes(e.key)) { e.preventDefault(); feed.scrollTo({ top: Math.max(0, S.cur - 1) * feed.clientHeight, behavior: 'smooth' }); }
     else if (e.key === 'l') { const p = S.posts[S.cur]; if (p) toggleLike(p); }
   });
+  const sndBtn = $('#sndBtn');
+  sndBtn.addEventListener('click', () => {
+    const on = sndBtn.getAttribute('aria-pressed') !== 'true';
+    sndBtn.setAttribute('aria-pressed', String(on));
+    sndBtn.setAttribute('aria-label', on ? 'Sound on' : 'Sound off');
+  });
   $('#startBtn').addEventListener('click', () => {
-    sfx.set($('#soundOn').checked); sfx.unlock();
+    sfx.set(sndBtn.getAttribute('aria-pressed') === 'true'); sfx.unlock();
     intro.hidden = true;
+    $('#stVid').pause();
     showLock();
   });
   const openFromLock = () => { sfx.unlock(); openApp(false); };
@@ -1367,6 +1377,8 @@ function boot() {
   reset();
   fit();
   bindInput();
+  $('#stBest').textContent = S.best ? `Your best: ${S.best} likes` : '';
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { const v = $('#stVid'); v.removeAttribute('autoplay'); v.pause(); }
   lockEl.hidden = false;
   window.__jom = () => S;
   window.__jomSpawn = spawnPop;
